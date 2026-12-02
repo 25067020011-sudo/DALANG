@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dalang"
+version = "0.1.0"
+description = "DALANG: Detection of AI-Led Accounts and Narrative Generators — Computational Propaganda 2.0"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Indri Anjar Kartika Sari" }]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "python-dotenv>=1.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.8", "mypy>=1.10", "pip-audit>=2.7", "pre-commit>=3.7"]
+generate = ["anthropic", "openai", "google-genai", "tenacity", "tqdm"]
+train = ["torch", "transformers", "datasets", "accelerate", "peft", "sentence-transformers", "huggingface_hub", "shap"]
+analysis = ["networkx", "python-igraph", "leidenalg", "statsmodels"]
+app = ["streamlit", "plotly"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

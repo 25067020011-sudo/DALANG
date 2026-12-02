@@ -1,0 +1,42 @@
+# Rahasia
+.env
+.env.*
+!.env.example
+
+# Data (tidak pernah di-commit; lihat RULES.md bagian 4)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+*.db
+*.duckdb
+*.sqlite
+
+# Output eksperimen (yang final dirilis lewat tag)
+outputs/figures/*
+outputs/tables/*
+outputs/reports/*
+!outputs/**/.gitkeep
+
+# Model
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+# Notebook & editor
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
